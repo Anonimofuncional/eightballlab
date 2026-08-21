@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101116" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EightBallLab" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>EightBallLab</title>
+</head>
+<body>
+  <main id="app">
+    <section class="table-stage">
+      <canvas id="demoCanvas" aria-label="Mesa de demonstração"></canvas>
+    </section>
+
+    <section id="panel" class="panel open" aria-label="EightBallLab menu">
+      <div class="sidebar">
+        <div>
+          <div class="brand-row">
+            <div class="brand-icon">8</div>
+            <div>
+              <div class="brand-title">EIGHT BALL LAB</div>
+              <div class="brand-subtitle">PWA • v0.1</div>
+            </div>
+            <button class="icon-btn close-btn" aria-label="Fechar menu">×</button>
+          </div>
+
+          <nav class="tabs">
+            <button class="tab active" data-tab="analysis">
+              <span class="tab-icon">◎</span><span>Analysis</span>
+            </button>
+            <button class="tab" data-tab="trajectory">
+              <span class="tab-icon">╱</span><span>Trajectory</span>
+            </button>
+            <button class="tab" data-tab="settings">
+              <span class="tab-icon">☰</span><span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-dot"></div>
+          <div>
+            <strong>Standalone</strong>
+            <small>UI independente</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <header class="mobile-header">
+          <div class="brand-row compact">
+            <div class="brand-icon">8</div>
+            <div>
+              <div class="brand-title">EIGHT BALL LAB</div>
+              <div class="brand-subtitle">PWA • v0.1</div>
+            </div>
+            <button class="icon-btn close-btn-mobile" aria-label="Fechar menu">×</button>
+          </div>
+          <div class="mobile-tabs">
+            <button class="mobile-tab active" data-tab="analysis">Analysis</button>
+            <button class="mobile-tab" data-tab="trajectory">Trajectory</button>
+            <button class="mobile-tab" data-tab="settings">Settings</button>
+          </div>
+        </header>
+
+        <section class="screen active" id="analysis">
+          <div class="heading">
+            <h1>ANALYSIS</h1>
+            <p>Controles do nosso pipeline independente de análise de imagem.</p>
+          </div>
+
+          <div class="card">
+            <label class="setting-row">
+              <span><b>▭</b> Table Detection</span>
+              <input type="checkbox" class="switch" id="tableDetection" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span><b>●</b> Ball Detection</span>
+              <input type="checkbox" class="switch" id="ballDetection" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span><b>◉</b> Pocket Detection</span>
+              <input type="checkbox" class="switch" id="pocketDetection" checked />
+            </label>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <small>BALLS</small>
+              <strong id="ballsStat">16</strong>
+              <i></i>
+            </div>
+            <div class="stat-card">
+              <small>POCKETS</small>
+              <strong id="pocketsStat">6</strong>
+              <i></i>
+            </div>
+            <div class="stat-card">
+              <small>CONFIDENCE</small>
+              <strong>99%</strong>
+              <i></i>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">STATUS</div>
+            <div class="status-row"><span><em></em> Table geometry</span><b>READY</b></div>
+            <div class="status-row"><span><em></em> Ball centers</span><b>READY</b></div>
+            <div class="status-row"><span><em></em> Pocket map</span><b>READY</b></div>
+          </div>
+        </section>
+
+        <section class="screen" id="trajectory">
+          <div class="heading">
+            <h1>TRAJECTORY</h1>
+            <p>Controles visuais do nosso simulador próprio.</p>
+          </div>
+
+          <div class="card">
+            <label class="setting-row">
+              <span>Prediction Lines</span>
+              <input type="checkbox" class="switch" id="predictionLines" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span>All Ball Paths</span>
+              <input type="checkbox" class="switch" id="allBallPaths" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span>Ghost Ball</span>
+              <input type="checkbox" class="switch" id="ghostBall" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span>Show Pockets</span>
+              <input type="checkbox" class="switch" id="showPockets" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span>Pocket States</span>
+              <input type="checkbox" class="switch" id="pocketStates" />
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="slider-block">
+              <div class="slider-title"><span>Line Thickness</span><b id="lineThicknessValue">2.5</b></div>
+              <input id="lineThickness" type="range" min="1" max="6" step="0.1" value="2.5" />
+            </div>
+            <div class="divider"></div>
+            <div class="slider-block">
+              <div class="slider-title"><span>Max Collisions</span><b id="maxCollisionsValue">6</b></div>
+              <input id="maxCollisions" type="range" min="1" max="12" step="1" value="6" />
+            </div>
+            <div class="divider"></div>
+            <div class="slider-block">
+              <div class="slider-title"><span>Update Rate</span><b id="updateRateValue">60 Hz</b></div>
+              <input id="updateRate" type="range" min="15" max="200" step="5" value="60" />
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="settings">
+          <div class="heading">
+            <h1>SETTINGS</h1>
+            <p>Aparência e preferências locais.</p>
+          </div>
+
+          <div class="card">
+            <label class="setting-row">
+              <span>Animations</span>
+              <input type="checkbox" class="switch" id="animations" checked />
+            </label>
+            <div class="divider"></div>
+            <label class="setting-row">
+              <span>Auto Save</span>
+              <input type="checkbox" class="switch" id="autoSave" checked />
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-label">APPEARANCE</div>
+            <div class="setting-row static-row"><span>Theme</span><b class="accent-text">Dark</b></div>
+            <div class="divider"></div>
+            <div class="setting-row static-row">
+              <span>Accent</span>
+              <span class="accent-dot"></span>
+            </div>
+          </div>
+
+          <p class="footnote">
+            Esta versão é apenas uma interface independente. Não injeta código, não lê memória e não controla outro aplicativo.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <button id="floatingButton" aria-label="Abrir menu">8</button>
+
+    <section id="installHint" class="install-hint">
+      <div>
+        <strong>Instalar no iPhone</strong>
+        <p>Safari → Compartilhar → Adicionar à Tela de Início</p>
+      </div>
+      <button id="dismissHint">×</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
